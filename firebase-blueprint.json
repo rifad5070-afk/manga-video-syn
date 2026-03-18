@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User ID" },
+        "email": { "type": "string", "description": "User email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User photo URL" },
+        "createdAt": { "type": "timestamp", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "A document to sign and export",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Document ID" },
+        "userId": { "type": "string", "description": "Owner ID" },
+        "title": { "type": "string", "description": "Document title" },
+        "status": { "type": "string", "enum": ["pending", "signed", "exported"], "description": "Document status" },
+        "createdAt": { "type": "timestamp", "description": "Creation timestamp" }
+      },
+      "required": ["id", "userId", "title", "status", "createdAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "An uploaded video",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Video ID" },
+        "userId": { "type": "string", "description": "Owner ID" },
+        "title": { "type": "string", "description": "Video title" },
+        "size": { "type": "number", "description": "Video size in bytes" },
+        "duration": { "type": "number", "description": "Video duration in seconds" },
+        "status": { "type": "string", "enum": ["uploading", "processing", "ready"], "description": "Video status" },
+        "createdAt": { "type": "timestamp", "description": "Creation timestamp" }
+      },
+      "required": ["id", "userId", "title", "status", "createdAt"]
+    },
+    "Section": {
+      "title": "Section",
+      "description": "A section in the Editing screen",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Section ID" },
+        "userId": { "type": "string", "description": "Owner ID" },
+        "title": { "type": "string", "description": "Section title" },
+        "content": { "type": "string", "description": "Section content" },
+        "order": { "type": "number", "description": "Display order" },
+        "createdAt": { "type": "timestamp", "description": "Creation timestamp" }
+      },
+      "required": ["id", "userId", "title", "order", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "documents/{documentId}": {
+      "schema": "Document",
+      "description": "User documents"
+    },
+    "videos/{videoId}": {
+      "schema": "Video",
+      "description": "User videos"
+    },
+    "sections/{sectionId}": {
+      "schema": "Section",
+      "description": "User sections"
+    }
+  }
+}
